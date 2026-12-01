@@ -186,10 +186,12 @@ body:has(#hdr:not(.hide)) .lnb{top:86px}
 
 /* ── 홍보자료 ── */
 .board{border-top:2px solid var(--ink)}
-.board a{display:grid;grid-template-columns:56px 1fr 120px 40px;align-items:center;gap:16px;padding:20px 8px;border-bottom:1px solid var(--line);transition:background .25s,padding .35s var(--ease)}
+.board a{display:grid;grid-template-columns:56px 1fr 120px 84px 40px;align-items:center;gap:16px;padding:20px 8px;border-bottom:1px solid var(--line);transition:background .25s,padding .35s var(--ease)}
 .board .no{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:center}
 .board .tt{font-size:17px;font-weight:600;color:var(--ink)}
 .board .dt{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.board .vw{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.board .vw b{font-weight:500}
 .board .circ{width:36px;height:36px;color:var(--main,#001d5b);border-color:var(--line)}
 .board .circ .chev{width:8px;height:8px}
 .board a:hover{background:var(--gray);padding-left:16px}
@@ -235,6 +237,7 @@ body:has(#hdr:not(.hide)) .lnb{top:86px}
   .esg-row.rev .ph{order:0}
   .board a{grid-template-columns:36px 1fr 30px;gap:10px;padding:16px 4px}
   .board .dt{grid-column:2;grid-row:2;font-size:13px;margin-top:-6px}
+  .board .vw{display:none}
   .board .circ{grid-row:1/3;grid-column:3;width:30px;height:30px}
   .board .tt{font-size:15px}
   .contact{grid-template-columns:1fr}

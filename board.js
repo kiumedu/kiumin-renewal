@@ -9,6 +9,12 @@
   const dot = d => (d || '').replace(/-/g, '.');
   const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
   const clip = s => (s ? '<i class="clip" aria-label="첨부파일 있음"></i>' : '');
+  /* 조회수 = 옛 cafe24 조회수(views) + 새로 본 수(GoatCounter). GC 이름을 넣기 전엔 옛 숫자만 보임 */
+  const GC = '';   // 예: 'kiumin' → https://kiumin.goatcounter.com
+  const num = n => Number(n || 0).toLocaleString('ko-KR');
+  const gcPath = id => '/board/' + id;
+  const gcGet = id => GC ? fetch(`https://${GC}.goatcounter.com/counter/${encodeURIComponent(gcPath(id))}.json`).then(r => r.ok ? r.json() : { count: '0' }).then(j => parseInt(String(j.count || '0').replace(/[^0-9]/g, ''), 10) || 0).catch(() => 0) : Promise.resolve(0);
+  const fillViews = () => document.querySelectorAll('[data-vw]').forEach(el => gcGet(el.dataset.vw).then(add => { el.textContent = num(+el.dataset.base + add); }));
 
   fetch('board/posts.json?v=' + Date.now()).then(r => r.json()).then(all => {
     all.sort((a, b) => b.id - a.id);
@@ -28,8 +34,9 @@
     const cnt = document.getElementById('board-count');
     if (cnt) cnt.textContent = word ? `"${word}" 검색 결과 ${rows.length}건` : `전체 ${rows.length}건`;
     listEl.innerHTML = rows.length ? rows.slice((page - 1) * PER, page * PER).map(p =>
-      `<li><a href="community02_view.html?id=${p.id}"><span class="no">${p.id}</span><span class="tt">${esc(p.title)}${clip(p.files && p.files.length)}</span><span class="dt">${dot(p.date)}</span><span class="circ"><i class="chev"></i></span></a></li>`
+      `<li><a href="community02_view.html?id=${p.id}"><span class="no">${p.id}</span><span class="tt">${esc(p.title)}${clip(p.files && p.files.length)}</span><span class="dt">${dot(p.date)}</span><span class="vw" aria-label="조회수"><b data-vw="${p.id}" data-base="${p.views || 0}">${num(p.views)}</b></span><span class="circ"><i class="chev"></i></span></a></li>`
     ).join('') : '<li class="board-empty">검색 결과가 없습니다.</li>';
+    fillViews();
     const pg = document.getElementById('board-paging');
     if (pg) {
       const link = n => `community02.html?${word ? 'q=' + encodeURIComponent(word) + '&' : ''}page=${n}`;
@@ -47,11 +54,18 @@
     const files = (p.files || []).map(f => `<a href="${esc(f.path)}" download="${esc(f.name)}"><i class="dl"></i><span>${esc(f.name)}</span><small>${kb(f.size)}</small></a>`).join('');
     const nav = (lab, x) => x ? `<a href="community02_view.html?id=${x.id}"><b>${lab}</b><span>${esc(x.title)}</span><em>${dot(x.date)}</em></a>` : `<p><b>${lab}</b><span>${lab}이 없습니다.</span></p>`;
     viewEl.innerHTML = `
-      <header class="post-head"><p class="eyebrow">PRESS &amp; NOTICE</p><h2>${esc(p.title)}</h2><p class="post-meta">${dot(p.date)}</p></header>
+      <header class="post-head"><p class="eyebrow">PRESS &amp; NOTICE</p><h2>${esc(p.title)}</h2><p class="post-meta">${dot(p.date)} · 조회 <b data-vw="${p.id}" data-base="${p.views || 0}">${num(p.views)}</b></p></header>
       <div class="post-body">${p.body}</div>
       ${files ? `<div class="post-files"><b>첨부파일</b><div>${files}</div></div>` : ''}
       <nav class="post-nav" aria-label="이전글 다음글">${nav('이전글', older)}${nav('다음글', newer)}</nav>
       <div class="post-btns"><a class="btn-list" href="community02.html">목록으로</a></div>`;
+    if (GC) {   // 이번 방문을 1회로 세고, 센 뒤 숫자를 다시 읽음
+      const sc = document.createElement('script');
+      sc.async = true; sc.src = '//gc.zgo.at/count.js'; sc.dataset.goatcounter = `https://${GC}.goatcounter.com/count`;
+      sc.dataset.goatcounterSettings = JSON.stringify({ path: gcPath(p.id), title: p.title });
+      sc.onload = () => setTimeout(fillViews, 1500); document.head.appendChild(sc);
+    }
+    fillViews();
     viewEl.querySelectorAll('.post-body a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
   }
 })();
