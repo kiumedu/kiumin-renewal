@@ -425,3 +425,6 @@ body:has(#hdr:not(.hide)) .lnb{top:86px}
 .post-body table{border-collapse:collapse;margin:8px 0 24px;max-width:100%;background:#fff!important}
 .post-body td,.post-body th{border:1px solid var(--line);padding:8px 12px;font-size:15px;line-height:1.6;background:#fff!important}
 @media (max-width:680px){.post-body table{display:block;overflow-x:auto}}
+
+/* 회사소개 띠: 광주 빛 중심이 보이도록 아래쪽 맞춤 */
+.sub-hero img[src*="subhero2_about"]{object-position:50% 85%}
