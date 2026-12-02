@@ -1,24 +1,5 @@
 [
  {
-  "id": 15,
-  "title": "테스트",
-  "date": "2026-12-02",
-  "body": "테스트중입니다<div><br></div>",
-  "files": [
-   {
-    "name": "02.jpg",
-    "path": "board/files/15_02.jpg",
-    "size": 618530
-   },
-   {
-    "name": "04.jpg",
-    "path": "board/files/15_04.jpg",
-    "size": 661202
-   }
-  ],
-  "views": 0
- },
- {
   "id": 14,
   "title": "2026 진로·직업체험 강사카드 및 개인정보이용동의서 양식",
   "date": "2025-03-31",
