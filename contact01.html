@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=202612011933">
-<link rel="stylesheet" href="feel.css?v=202612011933">
-<link rel="stylesheet" href="sub.css?v=202612011933">
+<link rel="stylesheet" href="style.css?v=202612021013">
+<link rel="stylesheet" href="feel.css?v=202612021013">
+<link rel="stylesheet" href="sub.css?v=202612021013">
 </head>
 <body>
 
@@ -98,21 +98,22 @@
           <a href="https://kiumin.cafe24.com/default/img/contact/kiumin_teacher.hwp" download>강사카드 양식<i class="dl"></i></a>
         </div>
       </aside>
-      <form class="c-form rv" id="cform" novalidate>
+      <form class="c-form rv" id="cform" novalidate method="POST" action="https://formsubmit.co/kiumedu@kiumin.kr" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="[키움인 홈페이지 1:1문의]"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value=""><input type="hidden" name="_replyto" value="">
         <fieldset class="c-type"><legend>문의유형</legend>
-          <label><input type="radio" name="category" value="교육문의" checked><span>교육문의</span></label>
-          <label><input type="radio" name="category" value="채용문의"><span>채용문의</span></label>
-          <label><input type="radio" name="category" value="기타문의"><span>기타문의</span></label>
+          <label><input type="radio" name="문의유형" value="교육문의" checked><span>교육문의</span></label>
+          <label><input type="radio" name="문의유형" value="채용문의"><span>채용문의</span></label>
+          <label><input type="radio" name="문의유형" value="기타문의"><span>기타문의</span></label>
         </fieldset>
         <div class="c-grid">
-          <label class="fld"><span>성명</span><input type="text" name="name" autocomplete="name"></label>
-          <label class="fld"><span>연락처</span><input type="tel" name="phone" autocomplete="tel"></label>
-          <label class="fld full"><span>이메일</span><input type="email" name="email" autocomplete="email"></label>
-          <label class="fld full"><span>내용</span><textarea name="description" rows="7"></textarea></label>
-          <label class="fld full file"><span>파일첨부</span><input type="file" name="attachment"></label>
+          <label class="fld"><span>성명</span><input type="text" name="성명" autocomplete="name"></label>
+          <label class="fld"><span>연락처</span><input type="tel" name="연락처" autocomplete="tel"></label>
+          <label class="fld full"><span>이메일</span><input type="email" name="이메일" autocomplete="email"></label>
+          <label class="fld full"><span>내용</span><textarea name="내용" rows="7"></textarea></label>
+          <label class="fld full file"><span>파일첨부</span><input type="file" name="첨부파일"></label>
         </div>
         <div class="c-agree">
-          <label><input type="checkbox" name="agree"><span>개인정보의 수집 및 이용목적에 동의합니다.</span></label>
+          <label><input type="checkbox" name="개인정보동의" value="동의"><span>개인정보의 수집 및 이용목적에 동의합니다.</span></label>
           <details><summary>내용 보기</summary><p>▶ 개인정보의 수집 및 이용목적<br>- 문의 내용 확인 및 답변, 불만처리 의사소통 경로 확보<br>- 신규 서비스 등 최신정보 안내 및 개인맞춤서비스 제공을 위한 자료<br>- 기타 원활한 양질의 서비스 제공 등<br><br>▶ 수집하는 개인정보의 항목<br>- 이름, 연락처, 이메일, 문의 내용, 첨부파일<br><br>▶ 개인정보의 보유 및 이용기간<br>- 원칙적으로 개인정보의 수집 또는 제공받은 목적 달성 시 지체 없이 파기합니다.<br>- 다만, 원활한 서비스의 상담을 위해 상담 완료 후 내용을 3개월간 보유할 수 있으며 전자상거래에서의 소비자보호에 관한 법률 등 타법률에 의해 보존할 필요가 있는 경우에는 일정기간 보존합니다.</p></details>
         </div>
         <button class="c-submit" type="submit">문의하기<span class="circ"><i class="chev"></i></span></button>
@@ -151,39 +152,30 @@
 
 
 
-<script src="main.js?v=202612011933"></script>
+<script src="main.js?v=202612021013"></script>
 <script id="cform-send">
-/* 1:1문의 → kiumedu@kiumin.kr 로 메일 전송 (FormSubmit 무료 서비스, 첨부 10MB 이하) */
+/* 1:1문의 → kiumedu@kiumin.kr (FormSubmit, 일반 전송 방식이라 첨부파일도 함께 감). 보낸 뒤 이 페이지로 돌아와 접수 안내 */
 (() => {
   const f = document.getElementById('cform'), n = document.getElementById('cnote'), btn = f.querySelector('.c-submit');
   const say = (t, bad) => { n.hidden = false; n.textContent = t; n.style.borderLeftColor = bad ? '#e0457b' : ''; n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-  f.addEventListener('submit', async e => {
+  if (new URLSearchParams(location.search).get('sent') === '1') { say('문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.'); history.replaceState(null, '', location.pathname); }
+  const el = k => f.querySelector('[name="' + k + '"]');
+  const v = k => (el(k).value || '').trim();
+  f.addEventListener('submit', e => {
     e.preventDefault();
-    const v = k => (f.elements[k].value || '').trim();
-    if (!v('name')) return say('성명을 입력해 주세요.', 1);
-    if (!v('phone') && !v('email')) return say('연락처나 이메일 중 하나는 입력해 주세요.', 1);
-    if (!v('description')) return say('문의 내용을 입력해 주세요.', 1);
-    if (!f.elements.agree.checked) return say('개인정보 수집·이용에 동의해 주세요.', 1);
-    const file = f.elements.attachment.files[0];
-    if (file && file.size > 10 * 1024 * 1024) return say('첨부파일은 10MB 이하만 보낼 수 있어요.', 1);
-    const d = new FormData();
-    d.append('_subject', '[키움인 홈페이지 1:1문의] ' + f.elements.category.value + ' - ' + v('name'));
-    d.append('_template', 'table'); d.append('_captcha', 'false');
-    d.append('문의유형', f.elements.category.value); d.append('성명', v('name'));
-    d.append('연락처', v('phone')); d.append('이메일', v('email')); d.append('내용', v('description'));
-    if (v('email')) d.append('_replyto', v('email'));
-    if (file) d.append('attachment', file);
+    if (!v('성명')) return say('성명을 입력해 주세요.', 1);
+    if (!v('연락처') && !v('이메일')) return say('연락처나 이메일 중 하나는 입력해 주세요.', 1);
+    if (!v('내용')) return say('문의 내용을 입력해 주세요.', 1);
+    if (!el('개인정보동의').checked) return say('개인정보 수집·이용에 동의해 주세요.', 1);
+    const file = el('첨부파일').files[0];
+    if (file && file.size > 5 * 1024 * 1024) return say('첨부파일은 5MB 이하만 보낼 수 있어요. 큰 파일은 kiumedu@kiumin.kr 로 직접 보내 주세요.', 1);
+    const type = f.querySelector('[name="문의유형"]:checked').value;
+    el('_subject').value = '[키움인 홈페이지 1:1문의] ' + type + ' - ' + v('성명');
+    el('_next').value = location.origin + location.pathname + '?sent=1';
+    el('_replyto').value = v('이메일');
+    if (!file) el('첨부파일').disabled = true;   // 빈 첨부칸은 보내지 않음
     btn.disabled = true; say('보내는 중입니다…');
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/kiumedu@kiumin.kr', { method: 'POST', body: d, headers: { Accept: 'application/json' } });
-      const j = await r.json().catch(() => ({}));
-      if (/activat/i.test(j.message || '')) { say('처음 한 번은 회사 메일함으로 폼 사용 확인 메일이 갑니다. 확인(Activate) 후부터 문의가 정상 접수됩니다.', 1); return; }
-      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
-      f.reset(); say('문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.');
-    } catch (err) {
-      console.warn('문의 전송 실패:', err && err.message);
-      say('전송에 실패했습니다. 잠시 후 다시 시도하시거나 1899-6432 / kiumedu@kiumin.kr 로 연락해 주세요.', 1);
-    } finally { btn.disabled = false; }
+    HTMLFormElement.prototype.submit.call(f);
   });
 })();
 </script>
