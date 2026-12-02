@@ -157,3 +157,12 @@
   const on = () => b.classList.toggle('show', window.scrollY > 500);
   window.addEventListener('scroll', on, { passive: true }); on();
 })();
+
+/* 화면 오른쪽 고정 블로그 버튼 (모든 페이지 공통) */
+(() => {
+  const b = document.createElement('a');
+  b.className = 'fblog'; b.href = 'https://blog.naver.com/kiumin0500';
+  b.target = '_blank'; b.rel = 'noopener'; b.setAttribute('aria-label', '키움인 네이버 블로그 (새 창)');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/></svg><span>BLOG</span>';
+  document.body.appendChild(b);
+})();
