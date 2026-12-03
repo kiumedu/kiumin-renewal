@@ -163,6 +163,31 @@
   const b = document.createElement('a');
   b.className = 'fblog'; b.href = 'https://blog.naver.com/kiumin0500';
   b.target = '_blank'; b.rel = 'noopener'; b.setAttribute('aria-label', '키움인 네이버 블로그 (새 창)');
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/></svg><span>BLOG</span>';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/></svg><span>블로그<br>바로가기</span>';
   document.body.appendChild(b);
+})();
+
+/* 블로그 버튼만: 스크롤바 위치를 따라 오르내림 (맨 위=머리글 아래, 맨 아래=TOP 위). TOP은 하단 고정 */
+(() => {
+  const root = document.documentElement, blog = document.querySelector('.fblog');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = null, busy = false;
+  const target = () => {
+    const max = root.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+    const bottom = parseFloat(getComputedStyle(blog).bottom) || 88;
+    const travel = Math.max(0, window.innerHeight - bottom - blog.offsetHeight - 156);
+    return -(1 - p) * travel;
+  };
+  const step = () => {
+    const t = target();
+    cur = cur === null || still ? t : cur + (t - cur) * .14;
+    if (Math.abs(t - cur) < .4) { cur = t; busy = false; } else requestAnimationFrame(step);
+    root.style.setProperty('--fy', cur.toFixed(1) + 'px');
+  };
+  const go = () => { if (!busy) { busy = true; requestAnimationFrame(step); } };
+  window.addEventListener('scroll', go, { passive: true });
+  window.addEventListener('resize', go);
+  window.addEventListener('load', go);
+  go();
 })();
