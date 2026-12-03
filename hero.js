@@ -50,6 +50,7 @@
   document.querySelectorAll('.promo [data-count]').forEach((el, k) => {
     const end = +el.dataset.count;
     if (reduce) { el.textContent = fmt(end); return; }
+    el.textContent = '0';
     setTimeout(() => {
       const t0 = performance.now(), dur = 2200;
       const step = (t) => {
