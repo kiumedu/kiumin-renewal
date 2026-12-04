@@ -85,5 +85,6 @@
     const show = () => { cur = Math.round(track.scrollLeft / track.clientWidth); cnt.textContent = (cur + 1) + ' / ' + imgs.length; prev.disabled = cur === 0; next.disabled = cur === imgs.length - 1; };
     track.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
     box.tabIndex = 0; box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
-    show();  }
+    show();
+  }
 })();
