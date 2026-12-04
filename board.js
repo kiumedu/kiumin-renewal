@@ -67,5 +67,23 @@
     }
     fillViews();
     viewEl.querySelectorAll('.post-body a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    viewEl.querySelectorAll('.kd-photos').forEach(slider);
   }
+
+  /* 사진 묶음(.kd-photos): 블로그처럼 좌우로 넘겨 보기. 글 내용은 그대로 두고 화면에서만 붙임 */
+  function slider(box) {
+    const imgs = [...box.querySelectorAll(':scope > img')];
+    if (imgs.length < 2) return;
+    const track = document.createElement('div'); track.className = 'kd-track';
+    imgs.forEach(im => { const f = document.createElement('div'); f.className = 'kd-slide'; f.appendChild(im); track.appendChild(f); });
+    box.classList.add('kd-slider'); box.appendChild(track);
+    const mk = (cls, lab, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', lab); b.onclick = () => go(cur + d); box.appendChild(b); return b; };
+    const prev = mk('kd-prev', '이전 사진', -1), next = mk('kd-next', '다음 사진', 1);
+    const cnt = document.createElement('span'); cnt.className = 'kd-count'; box.appendChild(cnt);
+    let cur = 0;
+    const go = i => { i = Math.max(0, Math.min(imgs.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); };
+    const show = () => { cur = Math.round(track.scrollLeft / track.clientWidth); cnt.textContent = (cur + 1) + ' / ' + imgs.length; prev.disabled = cur === 0; next.disabled = cur === imgs.length - 1; };
+    track.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
+    box.tabIndex = 0; box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+    show();  }
 })();
