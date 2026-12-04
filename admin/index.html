@@ -422,7 +422,13 @@ h2{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
         if (DROP.test(tag) || tag.includes(':')) { c.remove(); return; }
         walk(c);
         if (!OK[tag]) { c.replaceWith(...c.childNodes); return; }
-        [...c.attributes].forEach(a => { if (!OK[tag].includes(a.name.toLowerCase())) c.removeAttribute(a.name); });
+        [...c.attributes].forEach(a => {
+          const n = a.name.toLowerCase();
+          if (n === 'class') {   /* 꾸밈 글 모양(kd-…)만 남김 */
+            const k = a.value.split(/\s+/).filter(x => /^kd-[a-z0-9-]+$/.test(x)).join(' ');
+            if (k) c.setAttribute('class', k); else c.removeAttribute('class');
+          } else if (!OK[tag].includes(n)) c.removeAttribute(a.name);
+        });
         if (tag === 'A' && !/^(https?:|mailto:|tel:)/i.test(c.getAttribute('href') || '')) c.replaceWith(...c.childNodes);
         if (tag === 'IMG') {
           const s = c.getAttribute('src') || '';

@@ -428,3 +428,30 @@ body:has(#hdr:not(.hide)) .lnb{top:86px}
 
 /* 회사소개 띠: 광주 빛 중심이 보이도록 아래쪽 맞춤 */
 .sub-hero img[src*="subhero2_about"]{object-position:50% 85%}
+
+/* ── 홍보자료 블로그형 글 (kd-*): 네이버 블로그처럼 칸 없이, 가운데 좁은 단. 관리자 화면에서도 class="kd-…"만 남김 ── */
+.post-body .kd-blog{max-width:720px;margin:0 auto;font-size:16px;line-height:1.9;color:#333}
+.post-body .kd-blog p{margin:0 0 26px}
+.post-body .kd-c{text-align:center}
+.post-body .kd-l{text-align:left}
+.post-body .kd-blog b{color:var(--ink);font-weight:700}
+.post-body .kd-img{width:100%;max-width:100%;margin:8px auto 34px}
+.post-body .kd-blog img[src$="_1.jpg"]:first-child{max-width:560px}
+.post-body .kd-photos{margin:8px 0 10px}
+.post-body .kd-photos img{width:100%;margin:0 auto 6px}
+.post-body .kd-cap{margin:0 0 34px!important;font-size:14px;line-height:1.6;color:var(--ink);opacity:.55;text-align:center}
+.post-body .kd-q{margin:44px auto 30px;padding:0;border:0;text-align:center;font-size:19px;line-height:1.6;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.post-body .kd-q::before{content:"\201C";display:block;font-family:Georgia,serif;font-size:46px;line-height:.8;height:24px;color:var(--ink);opacity:.25}
+.post-body .kd-q::after{content:"";display:block;width:28px;height:2px;margin:18px auto 0;background:var(--ink);opacity:.2}
+.post-body .kd-q p{margin:0;font-size:16px;font-weight:400;color:#333}
+.post-body .kd-q p+p{margin-top:12px}
+.post-body .kd-q b{display:inline-block;margin-bottom:4px;font-size:19px;font-weight:600;color:var(--ink)}
+.post-body a.kd-video{position:relative;display:block;margin:8px auto 34px;text-decoration:none;color:#fff}
+.post-body a.kd-video img{margin:0;filter:brightness(.62)}
+.post-body a.kd-video::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23000'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;z-index:1}
+.post-body a.kd-video b{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:15px;font-weight:600;color:#fff;z-index:1}
+.post-body a.kd-video:hover img{filter:brightness(.5)}
+@media (max-width:680px){
+  .post-body .kd-blog{font-size:15px;line-height:1.85}
+  .post-body .kd-q b{font-size:17px}
+}
