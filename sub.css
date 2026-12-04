@@ -436,7 +436,7 @@ body:has(#hdr:not(.hide)) .lnb{top:86px}
 .post-body .kd-l{text-align:left}
 .post-body .kd-blog b{color:var(--ink);font-weight:700}
 .post-body .kd-img{width:100%;max-width:100%;margin:8px auto 34px}
-.post-body .kd-blog img[src$="_1.jpg"]:first-child{max-width:560px}
+.post-body .kd-blog > img.kd-img:first-child{max-width:560px}
 .post-body .kd-photos{margin:8px 0 10px}
 .post-body .kd-photos img{width:100%;margin:0 auto 6px}
 /* 사진 묶음 좌우 넘기기 */
